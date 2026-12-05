@@ -1,0 +1,1 @@
+export const conversationMessageDto = (m, conversationId) => ({ id:String(m._id), authorId:String(m.authorId), text:m.text, createdAt:m.createdAt, ...(m.attachment ? { attachment:{ filename:m.attachment.downloadName, contentType:m.attachment.contentType, size:m.attachment.size, url:`/api/v1/conversations/${conversationId}/messages/${m._id}/attachment` } } : {}) });
